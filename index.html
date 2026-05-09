@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Revolutionary Mirror | AI Transformation</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <!-- GSAP for animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <!-- face-api.js -->
+    <script src="https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js"></script>
+</head>
+<body>
+
+    <div id="app-container">
+        <!-- Background Overlay -->
+        <div class="cinematic-bg"></div>
+        
+        <!-- STATE 0: Welcome Screen -->
+        <section id="state-welcome" class="app-state active">
+            <div class="glass-card">
+                <h1 class="glow-text">Revolutionary Mirror</h1>
+                <p class="subtitle">Discover your inner warrior from India's freedom struggle.</p>
+                
+                <div id="setup-container">
+                    <p class="setup-text">The application requires camera access to analyze your facial features.</p>
+                    <button id="btn-start" class="btn primary">Start Mirror</button>
+                    
+                    <!-- Status/Debug Panel -->
+                    <div id="status-panel" style="margin-top: 20px; text-align: left; font-size: 0.8rem; background: rgba(0,0,0,0.5); padding: 15px; border-radius: 10px; border: 1px solid var(--glass-border); display: none;">
+                        <h4 style="color: var(--gold); margin-bottom: 10px; border-bottom: 1px solid var(--gold);">Initialization Status</h4>
+                        <div id="status-items">
+                            <p>🌐 Protocol: <span id="st-protocol">...</span></p>
+                            <p>📦 Library: <span id="st-lib">...</span></p>
+                            <p>📂 Model Path: <span id="st-path">...</span></p>
+                            <p>🤖 AI Models: <span id="st-models">...</span></p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="webcam-container hidden" id="camera-section">
+                    <video id="webcam" autoplay muted playsinline></video>
+                    <canvas id="overlay"></canvas>
+                    <div id="scan-line"></div>
+                </div>
+                <div class="instruction-box hidden" id="instruction-box">
+                    <p id="instruction-text">Stand in front of the screen to begin...</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- STATE 1 & 2: Scanning & Analysis (Overlays on Welcome) -->
+        <div id="scanning-overlay" class="hidden">
+            <div class="scanner-circle"></div>
+            <div id="countdown">5</div>
+        </div>
+
+        <div id="loading-overlay" class="hidden">
+            <div class="loader-content">
+                <div class="dna-spinner"></div>
+                <p>Analyzing facial features...</p>
+                <h2 id="loading-text">Finding your revolutionary identity...</h2>
+            </div>
+        </div>
+
+        <!-- STATE 3 & 4: Result Screen -->
+        <section id="state-result" class="app-state hidden">
+            <div class="result-container">
+                <div class="compare-box">
+                    <div class="user-face-box">
+                        <h3>Your Spirit</h3>
+                        <div id="user-capture"></div>
+                    </div>
+                    <div class="match-center">
+                        <div class="transformation-icon">➔</div>
+                        <div class="match-score">
+                            <span id="match-percent">98</span>%
+                            <label>Match</label>
+                        </div>
+                    </div>
+                    <div class="rev-face-box">
+                        <h3 id="rev-name-header">Revolutionary</h3>
+                        <div id="rev-image-container">
+                            <img id="rev-image" src="" alt="Revolutionary">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="info-card glass-card">
+                    <h2 id="rev-name">Bhagat Singh</h2>
+                    <p id="rev-quote">"They may kill me, but they cannot kill my ideas. They can crush my body, but they will not be able to crush my spirit."</p>
+                    
+                    <div class="action-buttons">
+                        <button id="btn-try-again" class="btn secondary">Try Again</button>
+                        <button id="btn-download" class="btn primary">Download Result</button>
+                        <button id="btn-share" class="btn secondary">Share</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Particles Container for Effects -->
+    <div id="particles-js"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
